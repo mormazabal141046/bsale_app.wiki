@@ -25,6 +25,91 @@ BSALE_APP
    /js/              --- Directorio donde se encuentra el archivo Javascript utilizado para determinar y controlar las funcionales del aplicativo.
    index.html        --- Archivo principal del aplicativo que renderiza la interfaz para el usuario.
 ```
+ 📄 **Configuración Interfaz** `Archivo /bsale_app/index.html`
+
+En este archivo se encuentra la estructura HTML que es renderizada mediante el navegador para ser visualizada por el Usuario, además de la importación de Librerías externas.
+
+ 📄 **Configuración Apariencia y Diseño CSS** `Archivo /bsale_app/css/style.css`
+
+En este archivo se define la mayor apariencia gráfica de nuestra App. Aquí se especifica el diseño de color, tamaño, posición y comportamiento de los elementos definidos en la estructura HTML. Gran parte de la distribución de elementos, han sido procesados bajo las propiedades `flexbox`.
+
+_**Extracto de código 1**_
+```css
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+}
+.container{
+    width: 100%;
+    /* height: 100%; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+}
+.bar-header{
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 50px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    align-content: center;
+    padding: 0px 15px;
+    background: #f5f5f5;
+}
+.logo{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    align-content: center;
+}
+```
+
+
+
+
+ 📄 **Configuración Funcionalidades App** `Archivo /bsale_app/js/app.js`
+
+En este archivo se encuentran las funcionalidades principales de la App. Aquí están desarrolladas las funciones (Javascript Vanilla) tales para consumir nuestra API y desplegar los datos hacia la interfaz.
+
+**Capturando el Evento Click en Botón Buscar**
+
+_**Extracto de código 1**_
+```javascript
+const btn_search = document.querySelector("#searchItems")
+btn_search.addEventListener('click', (event)=>{
+event.preventDefault();
+const search = document.querySelector("#input_search");
+    // Si el input donde se ingresa el texto de busqueda esta vacio, El sistema alertará un mensaje.
+    if(search.value == ""){
+        alert('Debe Ingresar algun texto para realizar la Busqueda');
+        search.focus();
+        return;
+    }
+    select_categories.value ="";
+    loadData();
+    fetch(url+'api/products/'+search.value,{
+        method:"GET",
+        headers: headers_http
+    }).then((resp) =>{
+        return resp.json();
+    }).then((data) => {
+        showProducts(data);
+        search.value="";
+    }).catch((error)=>{
+        console.log("Error",error)
+    });
+})
+```
+
 
 
 ***
