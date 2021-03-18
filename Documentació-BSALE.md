@@ -11,9 +11,12 @@ El directorio jerárquico del repositorio.
 ***
 
 
-# Cliente
+
+# 🏡 Cliente
 ## _FrontEnd_
 El desarrollo por el lado del **Cliente** ha sido realizado principalmente con **Javascript (Vanilla), HTML, CSS** y adicionalmente 03 Librerías externas (Animate CSS, Font Awesome, GoogleFonts) con el propósito de brindar características mas enriquecidas hacía la experiencia de usuario.
+
+📂**Directorio**
 
 ```
 BSALE_APP
@@ -25,25 +28,122 @@ BSALE_APP
 
 
 ***
-# Servidor
+# 💻 Servidor
 ## _BackEnd_
 El desarrollo por el lado del **Servidor** ha sido realizado con tecnología **NodeJS**, utilizando sus módulos de **_express, dotenv, mysql, swagger_**.
 Estos módulos son instalados con el Administrador de Paquetes Node (NPM) a través de su linea de comando `npm install "nombre modulo"`.
 
-### * Express
+* **Express**: 
 Módulo que permite agregar características exclusivas para la creación y modelado de un servidor API.
 [Documentación Oficial ](https://expressjs.com/es/)
 
-### * dotEnv
+* **dotEnv**: 
 Módulo que permite establecer y cargar variables de entorno a utilizar en nuestro servidor. Lo anterior con objetivo de proteger credenciales sensibles para la conexión y comunicación del servidor hacia otros servicios.
 [Documentación Oficial ](https://www.npmjs.com/package/dotenv)
 
-### * Mysql
+* **Mysql**: 
 Módulo que permite crear la conexión y comunicación hacia bases de datos tipo MySql.
 [Documentación Oficial ](https://www.npmjs.com/package/mysql)
 
-### * Swagger
+* **Swagger**: 
 Módulo que permite documentar los recursos que posee una API REST a través de una interfaz.
 [Documentación Oficial ](https://swagger.io/docs/specification/about/)
 
+📂 **Directorio**
+```
+BSALE_APP
+   /server/            --- Directorio Principal donde se encuentran todos los directorios y archivos del servidor.
+     /api-docs/        --- Directorio donde se aloja el archivo (.json) que maneja la documentación de la API.
+     /db/              --- Directorio donde se encuentra el archivo Javascript utilizado para establecer la conexión hacia la base de datos mysql.
+     /routes/          --- Directorio donde se encuentra el archivo Javascript utilizado para configurar y establecer las rutas http, que permiten la 
+                           obtención y transformación de la data que retorna desde la base de datos.
+     index.js          --- Archivo principal donde se levanta e inicializa el servidor. 
+```
+ 📄**Configuración Servidor** `Archivo /server/index.js`
 
+Se encarga de levantar el servidor. Aquí se han aplicado configuraciones básicas las cuales son:
+* **Middleware**, quien se encarga de analizar las peticiones antes de ejecutarlas. Por ejemplo, si no existe una ruta en particular, podemos retornar lo que se estime relevante hacia el cliente (Ej. Error 404, Ruta no encontrada).
+*  **Router**, mediante el enrutador, podemos definir cuales serán las rutas disponibles y las que puede acceder el cliente (Ej. www.dominio.cl/productos).
+* **Puerto**, el puerto puede ser definido por el servicio donde subiremos nuestro App, sin embargo, en caso de que exista un conflicto se define un puerto alternativo 3005.
+
+
+
+```javascript
+const express = require("express");
+const app = express();
+const path = require('path');
+const swaggerUI = require('swagger-ui-express')
+const swaggerDoc = require(__dirname +"/api-docs/api.json")
+const router = require(path.join(__dirname+'/routes/index'));
+
+// Configuraciones
+app.set('port', process.env.PORT || 3005);
+app.set('json spaces',2)
+app.use(express.json());
+app.use(express.urlencoded({extended: false}))
+
+
+// Se establece una ruta estatica para renderizar pagina de inicio 
+app.use(express.static(process.cwd()));
+
+// Routes API
+app.use('/api', router);
+app.use('/api-docs', swaggerUI.serve, swaggerUI.setup(swaggerDoc))
+
+// Middleware
+app.use((req, res, next) => {
+  res.status(404).send("404 No Encontrado");
+  });
+
+// Servidor Iniciado
+app.listen(app.get('port'), () => {
+    console.log(`Servidor BSALE http://localhost:${app.get('port')}`);
+});
+```
+ 📄**Configuración Rutas** `Archivo server/routes/index.js`
+
+Se encarga de manejar las rutas y peticiones HTTP configuradas para nuestra App.
+
+**Extracto de código 1**
+
+Aquí una petición simple de tipo `GET` a la ruta `www.dominio.cl/products`. Dentro de la función se realiza la `query `que consulta a la base de datos.
+```javascript
+// Consultas a Productos 
+
+// Todos los productos
+router.get('/products',(req,res)=>{
+    const sql = 'SELECT p.*, c.id AS id_category, c.name AS category FROM category c INNER JOIN product p ON c.id = p.category';
+    mysql.query(sql, (error, results)=>{
+        if(error) throw error
+        if(results.length > 0){
+            res.json(results);
+        }else{
+            res.json([])
+        }
+    })
+})
+```
+
+**Extracto de código 2**
+
+Aquí una petición con "parámetro" de tipo `GET` a la ruta `www.dominio.cl//products/categories/`. Mediante la variable `:id` definida en la ruta o Url, podemos extraer el valor que nos permitirá aplicar un filtro en el resultado de los datos a obtener. Dentro de la función se realiza la `query `que consulta a la base de datos.
+
+```javascript
+// Buscar productos por categoria
+router.get('/products/categories/:id',(req,res)=>{
+    const {id} = req.params;
+    let add_query="";
+    if(id && id > 0){
+        add_query =  `WHERE c.id = ${id}`;
+    }
+    const sql = `SELECT p.*, c.id AS id_category, c.name AS category FROM category c INNER JOIN product p ON (c.id = p.category) ${add_query}`;
+    mysql.query(sql, (error, results)=>{
+        if(error) throw error
+        if(results.length > 0){
+            res.json(results);
+        }else{
+            res.json([])
+        }
+    })
+})
+```
