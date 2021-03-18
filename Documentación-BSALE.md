@@ -20,6 +20,11 @@ BSALE_APP
                              obtención y transformación de la data que retorna desde la base de datos.
        index.js          --- Archivo principal donde se levanta e inicializa el servidor.
    index.html        --- Archivo principal del aplicativo que renderiza la interfaz para el usuario.
+   .gitignore        --- Archivo de Git en donde se especifican los directorios y/o archivos que no serán considerados para subir al repositorio cloud.
+   .env              --- Archivo que almacena las Variables de Entorno
+   package-lock.json --- Archivo que contiene el árbol y versiones de las dependencias que son requeridos por nuestro servidor.
+   package.json      --- Archivo que contiene las dependencias y script que son requeridos por nuestro servidor.
+
 ```
 
 ***
