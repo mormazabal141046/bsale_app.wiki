@@ -43,10 +43,14 @@ BSALE_APP
    /img/             --- Directorio donde se alojan las imágenes.
    /js/              --- Directorio donde se encuentra el archivo Javascript utilizado para determinar y controlar las funcionales del aplicativo.
    index.html        --- Archivo principal del aplicativo que renderiza la interfaz para el usuario.
+
+
 ```
  📄 **Configuración Interfaz** `Archivo /bsale_app/index.html`
 
 En este archivo se encuentra la estructura HTML que es renderizada mediante el navegador para ser visualizada por el Usuario, además de la importación de Librerías externas.
+
+
 
  📄 **Configuración Apariencia y Diseño CSS** `Archivo /bsale_app/css/style.css`
 
@@ -131,6 +135,7 @@ const search = document.querySelector("#input_search");
 
 
 
+
 ***
 # 💻 Servidor
 ## _BackEnd_
@@ -153,6 +158,8 @@ Módulo que permite crear la conexión y comunicación hacia bases de datos tipo
 Módulo que permite documentar los recursos que posee una API REST a través de una interfaz.
 [Documentación Oficial ](https://swagger.io/docs/specification/about/)
 
+
+
 📂 **Directorio**
 ```
 BSALE_APP
@@ -163,6 +170,9 @@ BSALE_APP
                            obtención y transformación de la data que retorna desde la base de datos.
      index.js          --- Archivo principal donde se levanta e inicializa el servidor. 
 ```
+
+
+
  📄 **Configuración Servidor** `Archivo /server/index.js`
 
 Se encarga de levantar el servidor. Aquí se han aplicado configuraciones básicas las cuales son:
@@ -204,6 +214,9 @@ app.listen(app.get('port'), () => {
     console.log(`Servidor BSALE http://localhost:${app.get('port')}`);
 });
 ```
+
+
+
  📄 **Configuración Rutas** `Archivo server/routes/index.js`
 
 Se encarga de manejar las rutas y peticiones HTTP configuradas para nuestra App.
@@ -251,6 +264,9 @@ router.get('/products/categories/:id',(req,res)=>{
     })
 })
 ```
+
+
+
  📄 **Configuración Conexión Base de Datos** `Archivo server/db/conection.js`
 
 Este archivo es importado en las Rutas (`/server/routes/index.js`). Se encarga de configurar la conexión y comunicación hacia la base de datos Mysql. Para llevar a cabo lo anterior, se han protegido las credenciales de acceso a través de Variables de entorno definidas en el archivo `.env` ubicado en la raíz del proyecto `bsale_app/`. 
@@ -277,6 +293,8 @@ connection.connect(error=>{
 module.exports = connection;
 ```
 
+
+
  📄 **Configuración Documentación API** `Archivo server/api-docs/api.json`
 
 Se encarga de configurar la documentación de la API REST y en donde están incluidas las rutas que maneja nuestro servidor. Este archivo permite especificar los requisitos de una Ruta, así como establecer la "data respuesta" que retornará, códigos http, tipo de datos, formato y estructura de la respuesta de datos, etc. El módulo de Swagger utiliza este archivo para luego generar una interfaz de usuario que permite interactuar/testear la API.
@@ -285,6 +303,8 @@ _**Animación de Ejemplo**_
 ![](https://www.itdo.com/blog/content/images/2019/08/swagger-default-sandbox-error-handling.gif)
 
 Para mayor información apoyarse en la [Documentación Oficial ](https://swagger.io/specification/)
+
+
 
 
 # Deploy
@@ -313,6 +333,7 @@ El Deploy de la aplicación debe ser ejecutado en un entorno con ejecución de N
   }
 }
 ```
+
 
 
 
