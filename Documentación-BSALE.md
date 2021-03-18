@@ -243,7 +243,7 @@ router.get('/products',(req,res)=>{
 
 _**Extracto de código 2**_
 
-Aquí una petición con "parámetro" de tipo `GET` a la ruta `www.dominio.cl//products/categories/`. Mediante la variable `:id` definida en la ruta o Url, podemos extraer el valor que nos permitirá aplicar un filtro en el resultado de los datos a obtener. Dentro de la función se realiza la `query `que consulta a la base de datos.
+Aquí una petición con "parámetro" de tipo `GET` a la ruta `www.dominio.cl/products/categories/`. Mediante la variable `:id` definida en la ruta o Url, podemos extraer el valor que nos permitirá aplicar un filtro en el resultado de los datos a obtener. Dentro de la función se realiza la `query `que consulta a la base de datos.
 
 ```javascript
 // Buscar productos por categoria
