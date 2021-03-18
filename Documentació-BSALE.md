@@ -33,7 +33,7 @@ En este archivo se encuentra la estructura HTML que es renderizada mediante el n
 
 En este archivo se define la mayor apariencia gráfica de nuestra App. Aquí se especifica el diseño de color, tamaño, posición y comportamiento de los elementos definidos en la estructura HTML. Gran parte de la distribución de elementos, han sido procesados bajo las propiedades `flexbox`.
 
-_**Extracto de código 1**_
+_**Extracto de código CSS**_
 ```css
 *{
     padding: 0;
@@ -266,3 +266,41 @@ _**Animación de Ejemplo**_
 ![](https://www.itdo.com/blog/content/images/2019/08/swagger-default-sandbox-error-handling.gif)
 
 Para mayor información apoyarse en la [Documentación Oficial ](https://swagger.io/specification/)
+
+
+# Deploy
+El Deploy de la aplicación debe ser ejecutado en un entorno con ejecución de NodeJS. Lo anterior es requerido debido a que el desarrollo del Servidor necesita instalar los módulos especificados _(dependencies)_ en el archivo **`package.json`** e inicializar el servicio del mismo.
+
+```json
+{
+  "name": "bsale_app-master",
+  "version": "1.0.0",
+  "description": "Ejercicio BSALE",
+  "main": "./server/index.js",
+  "scripts": {
+    "start": "node ./server/index.js",
+    "dev": "nodemon ./server/index.js"
+  },
+  "author": "Mauricio Ormazabal",
+  "license": "ISC",
+  "devDependencies": {
+    "nodemon": "^2.0.7"
+  },
+  "dependencies": {
+    "dotenv": "^8.2.0",
+    "express": "^4.17.1",
+    "mysql": "^2.18.1",
+    "swagger-ui-express": "^4.1.6"
+  }
+}
+```
+
+
+
+# Ambiente de Desarrollo
+Este ambiente puede ser ejecutado mediante NPM bajo la configuración **`dev`** de nuestro archivo **`package.json`**.
+
+```sh
+npm run dev
+```
+
