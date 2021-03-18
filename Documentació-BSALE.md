@@ -8,6 +8,20 @@ Bienvenido al Proyecto BSALE. En esta documentación podrás conocer la descripc
 El directorio jerárquico del repositorio.
 
 
+```
+BSALE_APP
+   /css/             --- Directorio donde se encuentra el archivo principal con los estilos CSS. 
+   /img/             --- Directorio donde se alojan las imágenes.
+   /js/              --- Directorio donde se encuentra el archivo Javascript utilizado para determinar y controlar las funcionales del aplicativo.
+   /server/              --- Directorio Principal donde se encuentran todos los directorios y archivos del servidor.
+       /api-docs/        --- Directorio donde se aloja el archivo (.json) que maneja la documentación de la API.
+       /db/              --- Directorio donde se encuentra el archivo Javascript utilizado para establecer la conexión hacia la base de datos mysql.
+       /routes/          --- Directorio donde se encuentra el archivo Javascript utilizado para configurar y establecer las rutas http, que permiten la 
+                             obtención y transformación de la data que retorna desde la base de datos.
+       index.js          --- Archivo principal donde se levanta e inicializa el servidor.
+   index.html        --- Archivo principal del aplicativo que renderiza la interfaz para el usuario.
+```
+
 ***
 
 
@@ -298,7 +312,7 @@ El Deploy de la aplicación debe ser ejecutado en un entorno con ejecución de N
 
 
 # Ambiente de Desarrollo
-Este ambiente puede ser ejecutado mediante NPM bajo la configuración **`dev`** de nuestro archivo **`package.json`**.
+Este ambiente puede ser ejecutado mediante NPM bajo la configuración de scripts **"`dev`"** de nuestro archivo **`package.json`**.
 
 ```sh
 npm run dev
