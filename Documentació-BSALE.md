@@ -59,7 +59,7 @@ BSALE_APP
                            obtención y transformación de la data que retorna desde la base de datos.
      index.js          --- Archivo principal donde se levanta e inicializa el servidor. 
 ```
- 📄**Configuración Servidor** `Archivo /server/index.js`
+ 📄 **Configuración Servidor** `Archivo /server/index.js`
 
 Se encarga de levantar el servidor. Aquí se han aplicado configuraciones básicas las cuales son:
 * **Middleware**, quien se encarga de analizar las peticiones antes de ejecutarlas. Por ejemplo, si no existe una ruta en particular, podemos retornar lo que se estime relevante hacia el cliente (Ej. Error 404, Ruta no encontrada).
@@ -100,11 +100,11 @@ app.listen(app.get('port'), () => {
     console.log(`Servidor BSALE http://localhost:${app.get('port')}`);
 });
 ```
- 📄**Configuración Rutas** `Archivo server/routes/index.js`
+ 📄 **Configuración Rutas** `Archivo server/routes/index.js`
 
 Se encarga de manejar las rutas y peticiones HTTP configuradas para nuestra App.
 
-**Extracto de código 1**
+_**Extracto de código 1**_
 
 Aquí una petición simple de tipo `GET` a la ruta `www.dominio.cl/products`. Dentro de la función se realiza la `query `que consulta a la base de datos.
 ```javascript
@@ -124,7 +124,7 @@ router.get('/products',(req,res)=>{
 })
 ```
 
-**Extracto de código 2**
+_**Extracto de código 2**_
 
 Aquí una petición con "parámetro" de tipo `GET` a la ruta `www.dominio.cl//products/categories/`. Mediante la variable `:id` definida en la ruta o Url, podemos extraer el valor que nos permitirá aplicar un filtro en el resultado de los datos a obtener. Dentro de la función se realiza la `query `que consulta a la base de datos.
 
@@ -147,3 +147,37 @@ router.get('/products/categories/:id',(req,res)=>{
     })
 })
 ```
+ 📄 **Configuración Conexión Base de Datos** `Archivo server/db/conection.js`
+
+Este archivo es importado en las Rutas (`/server/routes/index.js`). Se encarga de configurar la conexión y comunicación hacia la base de datos Mysql. Para llevar a cabo lo anterior, se han protegido las credenciales de acceso a través de Variables de entorno definidas en el archivo `.env` ubicado en la raíz del proyecto `bsale_app/`. 
+
+_**Extracto de código 1**_
+
+```javascript
+const mysql = require('mysql');
+require('dotenv').config()
+
+
+const connection = mysql.createConnection({
+    host: process.env.HOST,
+    user: process.env.USER_DB,
+    password: process.env.PASSWORD_DB,
+    database: process.env.DB_NAME,
+});
+
+connection.connect(error=>{
+    if(error) throw error;
+    console.log("Conexion a Base de Datos Correctamente!")
+});
+
+module.exports = connection;
+```
+
+ 📄 **Configuración Documentación API** `Archivo server/api-docs/api.json`
+
+Se encarga de configurar la documentación de la API REST y en donde están incluidas las rutas que maneja nuestro servidor. Este archivo permite especificar los requisitos de una Ruta, así como establecer la "data respuesta" que retornará, códigos http, tipo de datos, formato y estructura de la respuesta de datos, etc. El módulo de Swagger utiliza este archivo para luego generar una interfaz de usuario que permite interactuar/testear la API.
+
+_**Animación de Ejemplo**_
+![](https://www.itdo.com/blog/content/images/2019/08/swagger-default-sandbox-error-handling.gif)
+
+Para mayor información apoyarse en la [Documentación Oficial ](https://swagger.io/specification/)
